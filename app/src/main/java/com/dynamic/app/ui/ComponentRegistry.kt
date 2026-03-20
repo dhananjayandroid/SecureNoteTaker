@@ -149,6 +149,10 @@ object ComponentRegistry {
                         }
                         onAction(actionSave, payload)
                     },
+                    onDelete = {
+                        val payload = mapOf("note_id" to (inputValues["note_id"] ?: ""))
+                        onAction("ACTION_DELETE_NOTE", payload)
+                    },
                     onBack = { onAction("ACTION_BACK", emptyMap()) }
                 )
             }

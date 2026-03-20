@@ -34,7 +34,8 @@ data class DynamicState(
     val defaultNoteType: String = "Markdown Editor",
     val language: String = "English (UK)",
     val fontSize: Float = 16f,
-    val notes: List<NoteItem> = emptyList()
+    val notes: List<NoteItem> = emptyList(),
+    val editPayload: Map<String, String>? = null
 )
 
 sealed class DynamicIntent : ViewIntent {
@@ -206,7 +207,7 @@ class DynamicViewModel @Inject constructor(
                         ))
                         // Refresh note list in state
                         val storedNotes = smartManager.getAllNoteEntities().toNoteItems()
-                        _state.value = _state.value.copy(notes = storedNotes)
+                        _state.value = _state.value.copy(notes = storedNotes, editPayload = null)
                         smartManager.syncNotes()
                         navigateViaFlow("ACTION_SAVE_SUCCESS")
                     } catch (_: Exception) {}
@@ -229,16 +230,14 @@ class DynamicViewModel @Inject constructor(
                             "color"   to colorArea
                         ))
                         val storedNotes = smartManager.getAllNoteEntities().toNoteItems()
-                        _state.value = _state.value.copy(notes = storedNotes)
+                        _state.value = _state.value.copy(notes = storedNotes, editPayload = null)
                         navigateViaFlow("ACTION_UPDATE_SUCCESS")
                     } catch (_: Exception) {}
                 }
             }
             "ACTION_EDIT_NOTE" -> {
-                // Carry note payload into inputValues via state before navigating
+                _state.value = _state.value.copy(editPayload = payload)
                 navigateViaFlow("ACTION_EDIT_NOTE")
-                // The payload (note_title, note_content, note_id) is already in inputValues
-                // carried through ComponentRegistry → DynamicScreen
             }
             "ACTION_VERIFY_PIN" -> {
                 val pin = payload?.get("pin_input")
@@ -291,7 +290,14 @@ class DynamicViewModel @Inject constructor(
                 val size = payload?.get("size")?.toFloatOrNull() ?: 16f
                 settingsManager.setFontSize(size)
             }
-            "ACTION_BACK" -> navigateViaFlow("ACTION_BACK")
+            "ACTION_BACK" -> {
+                _state.value = _state.value.copy(editPayload = null)
+                navigateViaFlow("ACTION_BACK")
+            }
+            "ACTION_ADD_NOTE" -> {
+                _state.value = _state.value.copy(editPayload = null)
+                navigateViaFlow("ACTION_ADD_NOTE")
+            }
             else -> navigateViaFlow(action)
         }
     }

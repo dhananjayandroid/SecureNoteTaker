@@ -1,0 +1,98 @@
+# Android-specific
+*.apk
+*.ap_
+*.aab
+*.aab_
+*.dex
+*.class
+*.jar
+*.war
+*.ear
+*.swp
+*.swo
+*.orig
+*.rej
+.DS_Store
+
+# Gradle files
+.gradle/
+build/
+*/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local configuration files (sdk path, etc)
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# Proguard folder/files
+proguard/
+*.pro
+
+# Log Files
+*.log
+
+# Android Studio Navigation editor temp files
+.navigation/
+
+# Android Studio captures folder
+captures/
+
+# IntelliJ
+*.iml
+.idea/
+*.ipr
+*.iws
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor
+/.idea/assetWizardSettings.xml
+/.idea/deploymentTargetDropFile.xml
+/.idea/androidTestResultsUserPreferences.xml
+
+# External native build folder generated in Android Studio 2.2 and later
+.externalNativeBuild
+.cxx/
+
+# Google Services (e.g. APIs or Firebase)
+google-services.json
+
+# Freeline
+freeline.py
+freeline/
+freeline_project_description.json
+
+# fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+fastlane/run
+
+# Version control
+.svn/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# Temporary files
+.fuse-hidden*
+.directory
+.Trash-*
+.nfs*
+
+# Android Profiling
+*.hprof

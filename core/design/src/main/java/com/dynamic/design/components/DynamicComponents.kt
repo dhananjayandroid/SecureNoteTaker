@@ -54,6 +54,11 @@ import androidx.compose.material.icons.outlined.*
 @Composable fun ColorSecContainer()   = MaterialTheme.colorScheme.secondaryContainer
 @Composable fun ColorOnSecContainer() = MaterialTheme.colorScheme.onSecondaryContainer
 @Composable fun ColorWhite()          = MaterialTheme.colorScheme.surface
+@Composable fun ColorPrimaryContainer()   = Color(0xFF004adf)  // For featured cards
+@Composable fun ColorSecondaryContainer() = MaterialTheme.colorScheme.secondaryContainer
+@Composable fun ColorOnSecondary()        = MaterialTheme.colorScheme.onSecondary
+@Composable fun ColorTertiary()           = MaterialTheme.colorScheme.tertiary
+@Composable fun ColorTertiaryContainer()  = MaterialTheme.colorScheme.tertiaryContainer
 
 // Scaling helper
 @Composable
@@ -161,8 +166,7 @@ fun DynamicError(error: String) {
 fun DynamicContainer(content: @Composable () -> Unit) {
     Column(
         modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
+            .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         content()
@@ -314,6 +318,145 @@ data class NoteItem(
 )
 
 // ---------------------------------------------------------------------------
+// REUSABLE TOP APP BAR
+// ---------------------------------------------------------------------------
+
+/**
+ * Shared top bar used across Dashboard, AddNote, Settings and Edit screens.
+ * Shows back arrow when [onBack] is non-null, Save text when [onSave] is non-null,
+ * MoreVert when [onMoreMenu] is non-null, Search icon when [onSearch] is non-null.
+ */
+@Composable
+fun CuratorTopBar(
+    title: String,
+    onBack: (() -> Unit)? = null,
+    onSave: (() -> Unit)? = null,
+    onDelete: (() -> Unit)? = null,
+    onMoreMenu: (() -> Unit)? = null,
+    onSearch: (() -> Unit)? = null,
+    showAvatar: Boolean = false
+) {
+    var showMenu by remember { mutableStateOf(false) }
+    Surface(
+        color = ColorSurface().copy(alpha = 0.94f),
+        shadowElevation = 0.dp,
+        tonalElevation = 0.dp
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            // Left side: back arrow + title
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (onBack != null) {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back",
+                            tint = ColorOnSurface()
+                        )
+                    }
+                } else {
+                    IconButton(onClick = {}) {
+                        Icon(
+                            imageVector = Icons.Default.Menu,
+                            contentDescription = "Menu",
+                            tint = ColorOnSurface()
+                        )
+                    }
+                }
+                Text(
+                    text = title,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 20.sp,
+                    color = ColorOnSurface(),
+                    letterSpacing = (-0.5).sp
+                )
+            }
+            // Right side: actions
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                if (onSearch != null) {
+                    IconButton(onClick = onSearch) {
+                        Icon(
+                            imageVector = Icons.Default.Search,
+                            contentDescription = "Search",
+                            tint = ColorOnSurface()
+                        )
+                    }
+                }
+                if (onSave != null) {
+                    TextButton(onClick = onSave) {
+                        Text(
+                            "Save",
+                            color = ColorPrimary(),
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp
+                        )
+                    }
+                }
+                if (showAvatar) {
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(
+                                Brush.linearGradient(
+                                    listOf(ColorPrimary(), Color(0xFF004ADF))
+                                )
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("JV", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    }
+                }
+                if (onMoreMenu != null || onDelete != null) {
+                    Box {
+                        IconButton(onClick = { 
+                            if (onDelete != null && onMoreMenu == null) {
+                                showMenu = true
+                            } else {
+                                onMoreMenu?.invoke()
+                            }
+                        }) {
+                            Icon(
+                                imageVector = Icons.Default.MoreVert,
+                                contentDescription = "More",
+                                tint = ColorOnSurface()
+                            )
+                        }
+                        
+                        if (onDelete != null) {
+                            DropdownMenu(
+                                expanded = showMenu,
+                                onDismissRequest = { showMenu = false },
+                                modifier = Modifier.background(ColorSurface())
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text("Delete Note", color = ColorError()) },
+                                    onClick = {
+                                        showMenu = false
+                                        onDelete()
+                                    },
+                                    leadingIcon = {
+                                        Icon(Icons.Default.Delete, contentDescription = null, tint = ColorError())
+                                    }
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
 // CURATOR DASHBOARD
 // ---------------------------------------------------------------------------
 
@@ -328,58 +471,14 @@ fun CuratorDashboard(
     var selectedFilter by remember { mutableStateOf("Recent") }
     var searchQuery by remember { mutableStateOf("") }
 
-    Box(modifier = Modifier.fillMaxSize().background(ColorPrimary())) {
+    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Column(modifier = Modifier.fillMaxSize()) {
             // ── Top App Bar ──────────────────────────────────────────────
-            Surface(
-                color = ColorSurface().copy(alpha = 0.92f),
-                tonalElevation = 0.dp,
-                shadowElevation = 0.dp
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Default.Menu,
-                            contentDescription = "Menu",
-                            tint = ColorPrimary(),
-                            modifier = Modifier
-                                .size(24.dp)
-                                .clickable { }
-                        )
-                        Spacer(modifier = Modifier.width(16.dp))
-                        Text(
-                            text = "The Curator",
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 22.sp,
-                            color = ColorSurface(),
-                            letterSpacing = (-0.5).sp
-                        )
-                    }
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        IconButton(onClick = { }) {
-                            Icon(
-                                imageVector = Icons.Default.Search,
-                                contentDescription = "Search",
-                                tint = ColorPrimary()                             )
-                        }
-                        Box(
-                            modifier = Modifier
-                                .size(38.dp)
-                                .clip(CircleShape)
-                                .background(ColorSurfaceHighest()),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text("JV", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = ColorOnSurface())
-                        }
-                    }
-                }
-            }
+            CuratorTopBar(
+                title = "The Curator",
+                onSearch = {},
+                showAvatar = true
+            )
 
             // ── Scrollable Content ────────────────────────────────────────
             LazyColumn(
@@ -403,7 +502,7 @@ fun CuratorDashboard(
                             text = "All Notes",
                             fontSize = 42f.scaledSp(),
                             fontWeight = FontWeight.ExtraBold,
-                            color = ColorSurface(),
+                            color = ColorOnSurface(),
                             letterSpacing = (-1).sp,
                             lineHeight = 46f.scaledSp()
                         )
@@ -482,7 +581,7 @@ fun CuratorDashboard(
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(28.dp))
                             .background(
-                                Brush.linearGradient(listOf(ColorPrimary(), ColorPrimaryLight()))
+                                Brush.linearGradient(listOf(Color(0xFF004adf), Color(0xFF0037aa)))
                             )
                             .padding(28.dp)
                     ) {
@@ -524,7 +623,7 @@ fun CuratorDashboard(
                             Spacer(modifier = Modifier.height(12.dp))
                             Text(
                                 "Initial thoughts on shifting the interface from a grid to an editorial flow that adapts to user context...",
-                                color = Color(0xFFC6D0FF),
+                                color = Color(0xFFc6d0ff),
                                 fontSize = 15f.scaledSp(),
                                 lineHeight = 22f.scaledSp()
                             )
@@ -654,7 +753,7 @@ private fun NoteCard(note: NoteItem, onEdit: () -> Unit) {
                     text = note.title,
                     fontWeight = FontWeight.Bold,
                     fontSize = 17f.scaledSp(),
-                    color = ColorSurface(),
+                    color = ColorOnSurface(),
                     modifier = Modifier.weight(1f)
                 )
                 Icon(
@@ -666,8 +765,9 @@ private fun NoteCard(note: NoteItem, onEdit: () -> Unit) {
             }
             if (note.content.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(6.dp))
+                val formattedContent = parseMarkdown(note.content, ColorPrimary(), ColorOnSurfaceVar())
                 Text(
-                    text = note.content,
+                    text = formattedContent,
                     color = ColorOnSurfaceVar(),
                     fontSize = 14f.scaledSp(),
                     maxLines = 3,
@@ -699,16 +799,134 @@ private fun NoteCard(note: NoteItem, onEdit: () -> Unit) {
 @Composable
 private fun StaticNoteCards(onEdit: () -> Unit) {
     Column {
-        // Grocery card
-        NoteCard(
-            note = NoteItem(
-                title = "Grocery List",
-                content = "Organic almond milk, Sourdough bread, Avocados (x3), Greek yogurt, Sea salt...",
-                tag = "Personal",
-                timeAgo = "15m ago"
-            ),
-            onEdit = onEdit
-        )
+        // Minimal card with shopping icon
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .clip(RoundedCornerShape(24.dp)),
+            color = Color(0xFFffffff),
+            shadowElevation = 1.dp,
+            shape = RoundedCornerShape(24.dp)
+        ) {
+            Column(modifier = Modifier.padding(20.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.Top
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(ColorSecContainer())
+                            .padding(10.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.ShoppingBasket,
+                            contentDescription = "Shopping",
+                            tint = ColorOnSecContainer(),
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
+                    Icon(
+                        imageVector = Icons.Default.Star,
+                        contentDescription = "Star",
+                        tint = ColorOutlineVar(),
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = "Grocery List",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 17f.scaledSp(),
+                    color = ColorOnSurface()
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = "Organic almond milk, Sourdough...",
+                    color = ColorOnSurfaceVar(),
+                    fontSize = 14f.scaledSp(),
+                    maxLines = 2,
+                    lineHeight = 20f.scaledSp()
+                )
+                Spacer(modifier = Modifier.height(14.dp))
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(ColorSurfaceVariant())
+                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                ) {
+                    Text("PERSONAL", fontSize = 10f.scaledSp(), fontWeight = FontWeight.Bold, color = ColorOnSurfaceVar())
+                }
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        // Image snippet card
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .clip(RoundedCornerShape(24.dp)),
+            color = Color(0xFFffffff),
+            shadowElevation = 1.dp,
+            shape = RoundedCornerShape(24.dp)
+        ) {
+            Column(modifier = Modifier.padding(20.dp)) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(120.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(
+                            Brush.linearGradient(
+                                listOf(Color(0xFFE0E0E0), Color(0xFFBDBDBD))
+                            )
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("Image placeholder", color = ColorOnSurfaceVar().copy(0.6f), fontSize = 14f.scaledSp())
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Meeting Notes: Design Sync",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 17f.scaledSp(),
+                        color = ColorOnSurface(),
+                        modifier = Modifier.weight(1f)
+                    )
+                    Icon(
+                        imageVector = Icons.Default.AttachFile,
+                        contentDescription = "Attachment",
+                        tint = ColorOnSurfaceVar(),
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .clip(CircleShape)
+                            .background(ColorPrimary())
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "Today, 2:30 PM",
+                        color = ColorOnSurfaceVar(),
+                        fontSize = 13f.scaledSp()
+                    )
+                }
+            }
+        }
         Spacer(modifier = Modifier.height(12.dp))
         // Q4 strategy card
         Surface(
@@ -800,44 +1018,80 @@ fun CuratorAddNote(
     mode: String = "add",
     actionSave: String = "ACTION_SAVE_NOTE",
     onSave: (title: String, content: String) -> Unit,
+    onDelete: (() -> Unit)? = null,
     onBack: () -> Unit
 ) {
     var title by remember(initialTitle) { mutableStateOf(initialTitle) }
-    var content by remember(initialContent) { mutableStateOf(initialContent) }
+    var contentValue by remember(initialContent) { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(initialContent)) }
+    
+    var showLinkDialog by remember { mutableStateOf(false) }
+    var linkUrl by remember { mutableStateOf("https://") }
+    var linkText by remember { mutableStateOf("") }
 
-    Box(modifier = Modifier.fillMaxSize().background(ColorPrimary())) {
+    val imagePickerLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        contract = androidx.activity.result.contract.ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri != null) {
+            // insert image markdown
+            val currentText = contentValue.text
+            val selection = contentValue.selection
+            val min = minOf(selection.start, selection.end)
+            val markdownStart = "![Image](${uri})"
+            val newText = currentText.substring(0, min) + markdownStart + currentText.substring(maxOf(selection.start, selection.end))
+            contentValue = contentValue.copy(
+                text = newText,
+                selection = androidx.compose.ui.text.TextRange(min + markdownStart.length)
+            )
+        }
+    }
+
+    fun insertMarkdown(markdownStart: String, markdownEnd: String) {
+        val currentText = contentValue.text
+        val selection = contentValue.selection
+        if (selection.collapsed) {
+            val newText = currentText.substring(0, selection.start) + markdownStart + markdownEnd + currentText.substring(selection.end)
+            contentValue = contentValue.copy(
+                text = newText,
+                selection = androidx.compose.ui.text.TextRange(selection.start + markdownStart.length)
+            )
+        } else {
+            val min = minOf(selection.start, selection.end)
+            val max = maxOf(selection.start, selection.end)
+            val unselectedStart = currentText.substring(0, min)
+            val selectedText = currentText.substring(min, max)
+            val unselectedEnd = currentText.substring(max)
+            val newText = unselectedStart + markdownStart + selectedText + markdownEnd + unselectedEnd
+            contentValue = contentValue.copy(
+                text = newText,
+                selection = androidx.compose.ui.text.TextRange(unselectedStart.length, unselectedStart.length + markdownStart.length + selectedText.length + markdownEnd.length)
+            )
+        }
+    }
+
+    fun insertLinePrefix(prefix: String) {
+        val currentText = contentValue.text
+        val selection = contentValue.selection
+        val min = minOf(selection.start, selection.end)
+        var lineStart = currentText.lastIndexOf('\n', min - 1)
+        if (lineStart == -1) lineStart = 0 else lineStart += 1
+        
+        val newText = currentText.substring(0, lineStart) + prefix + currentText.substring(lineStart)
+        val offset = prefix.length
+        contentValue = contentValue.copy(
+            text = newText,
+            selection = androidx.compose.ui.text.TextRange(selection.start + offset, selection.end + offset)
+        )
+    }
+
+    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Column(modifier = Modifier.fillMaxSize()) {
-            // ── Top Bar ─────────────────────────────────────────────────
-            Surface(color = ColorSurface(), shadowElevation = 0.dp) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 8.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = ColorPrimary())
-                        }
-                        Text(
-                            text = "The Curator",
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 18.sp,
-                            color = ColorSurface(),
-                            letterSpacing = (-0.5).sp
-                        )
-                    }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        TextButton(onClick = { onSave(title, content) }) {
-                            Text("Save", color = ColorSurface(), fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                        }
-                        IconButton(onClick = { }) {
-                            Icon(Icons.Default.MoreVert, contentDescription = "More", tint = ColorPrimary())
-                        }
-                    }
-                }
-            }
+            // ── Top Bar ───────────────────────────────────────
+            CuratorTopBar(
+                title = "The Curator",
+                onBack = onBack,
+                onSave = { onSave(title, contentValue.text) },
+                onDelete = if (mode == "edit") onDelete else null
+            )
 
             // ── Editor body ──────────────────────────────────────────────
             Column(
@@ -903,9 +1157,9 @@ fun CuratorAddNote(
                 Spacer(Modifier.height(12.dp))
 
                 // Content Input
-                BasicNoBorderTextField(
-                    value = content,
-                    onValueChange = { content = it },
+                BasicNoBorderTextFieldValue(
+                    value = contentValue,
+                    onValueChange = { contentValue = it },
                     placeholder = "Start writing...",
                     textStyle = androidx.compose.ui.text.TextStyle(
                         fontSize = 18f.scaledSp(),
@@ -935,19 +1189,23 @@ fun CuratorAddNote(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row {
-                    ToolbarIconButton(icon = Icons.Default.FormatBold,          label = "Bold")
-                    ToolbarIconButton(icon = Icons.Default.FormatItalic,        label = "Italic")
-                    ToolbarIconButton(icon = Icons.AutoMirrored.Filled.FormatListBulleted,  label = "List")
-                    ToolbarIconButton(icon = Icons.Default.Checklist,           label = "Checklist")
+                    ToolbarIconButton(icon = Icons.Default.FormatBold,          label = "Bold", onClick = { insertMarkdown("**", "**") })
+                    ToolbarIconButton(icon = Icons.Default.FormatItalic,        label = "Italic", onClick = { insertMarkdown("*", "*") })
+                    ToolbarIconButton(icon = Icons.AutoMirrored.Filled.FormatListBulleted,  label = "List", onClick = { insertLinePrefix("- ") })
+                    ToolbarIconButton(icon = Icons.Default.Checklist,           label = "Checklist", onClick = { insertLinePrefix("- [ ] ") })
                     Box(modifier = Modifier.width(1.dp).height(24.dp).background(ColorOnSurfaceVar().copy(0.3f)))
-                    ToolbarIconButton(icon = Icons.Default.Link,                label = "Link")
-                    ToolbarIconButton(icon = Icons.Default.PhotoCamera,         label = "Camera")
+                    ToolbarIconButton(icon = Icons.Default.Link,                label = "Link", onClick = { 
+                        val selection = contentValue.selection
+                        linkText = contentValue.text.substring(minOf(selection.start, selection.end), maxOf(selection.start, selection.end))
+                        showLinkDialog = true 
+                    })
+                    ToolbarIconButton(icon = Icons.Default.PhotoCamera,         label = "Camera", onClick = { imagePickerLauncher.launch("image/*") })
                 }
                 Box(
                     modifier = Modifier
                         .clip(CircleShape)
                         .background(Brush.linearGradient(listOf(ColorPrimary(), ColorPrimaryLight())))
-                        .clickable { onSave(title, content) }
+                        .clickable { onSave(title, contentValue.text) }
                         .padding(horizontal = 14.dp, vertical = 8.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -963,6 +1221,41 @@ fun CuratorAddNote(
                 }
             }
         }
+    }
+
+    if (showLinkDialog) {
+        AlertDialog(
+            onDismissRequest = { showLinkDialog = false },
+            title = { Text("Insert Link", fontWeight = FontWeight.Bold) },
+            text = {
+                Column {
+                    OutlinedTextField(
+                        value = linkText,
+                        onValueChange = { linkText = it },
+                        label = { Text("Text to display") },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = linkUrl,
+                        onValueChange = { linkUrl = it },
+                        label = { Text("URL") },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    insertMarkdown("[$linkText](", "$linkUrl)")
+                    showLinkDialog = false
+                }) { Text("Insert", fontWeight = FontWeight.Bold, color = ColorPrimary()) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showLinkDialog = false }) { Text("Cancel", color = ColorOnSurfaceVar()) }
+            },
+            containerColor = ColorSurface(),
+            shape = RoundedCornerShape(28.dp)
+        )
     }
 }
 
@@ -990,10 +1283,245 @@ private fun BasicNoBorderTextField(
 }
 
 @Composable
-private fun ToolbarIconButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String) {
-    IconButton(onClick = { }, modifier = Modifier.size(40.dp)) {
+private fun ToolbarIconButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit = {}) {
+    IconButton(onClick = onClick, modifier = Modifier.size(40.dp)) {
         Icon(imageVector = icon, contentDescription = label, tint = ColorOnSurfaceVar(), modifier = Modifier.size(20.dp))
     }
+}
+
+class MarkdownVisualTransformation(private val colorPrimary: Color, private val colorOnSurface: Color) : androidx.compose.ui.text.input.VisualTransformation {
+    override fun filter(text: androidx.compose.ui.text.AnnotatedString): androidx.compose.ui.text.input.TransformedText {
+        val originalText = text.text
+        val mapping = mutableListOf<Int>()
+        
+        // Custom parsing to build mapping alongside actual text
+        var outText = ""
+        var i = 0
+        val builder = androidx.compose.ui.text.AnnotatedString.Builder()
+
+        while (i < originalText.length) {
+            if (originalText.startsWith("- [ ] ", i)) {
+                val replacement = "☐ "
+                val startLen = outText.length
+                outText += replacement
+                for (k in replacement.indices) mapping.add(i)
+                builder.addStyle(androidx.compose.ui.text.SpanStyle(color = colorPrimary), startLen, outText.length)
+                i += 6
+                continue
+            }
+            if (originalText.startsWith("- [x] ", i) || originalText.startsWith("- [X] ", i)) {
+                val replacement = "☑ "
+                val startLen = outText.length
+                outText += replacement
+                for (k in replacement.indices) mapping.add(i)
+                builder.addStyle(androidx.compose.ui.text.SpanStyle(color = colorPrimary), startLen, outText.length)
+                i += 6
+                continue
+            }
+            if (originalText.startsWith("- ", i)) {
+                val replacement = "• "
+                val startLen = outText.length
+                outText += replacement
+                for (k in replacement.indices) mapping.add(i + k)
+                builder.addStyle(androidx.compose.ui.text.SpanStyle(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), startLen, outText.length)
+                i += 2
+                continue
+            }
+            if (originalText.startsWith("![", i)) {
+                val altEnd = originalText.indexOf("](", i)
+                if (altEnd != -1) {
+                    val urlEnd = originalText.indexOf(")", altEnd)
+                    if (urlEnd != -1) {
+                        val alt = originalText.substring(i + 2, altEnd)
+                        val replacement = "🖼️ " + (if (alt.isEmpty()) "Image" else alt)
+                        val startLen = outText.length
+                        outText += replacement
+                        for (k in replacement.indices) mapping.add(i)
+                        builder.addStyle(androidx.compose.ui.text.SpanStyle(color = colorPrimary, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), startLen, outText.length)
+                        i = urlEnd + 1
+                        continue
+                    }
+                }
+            }
+            if (originalText.startsWith("[", i)) {
+                val altEnd = originalText.indexOf("](", i)
+                if (altEnd != -1) {
+                    val urlEnd = originalText.indexOf(")", altEnd)
+                    if (urlEnd != -1) {
+                        val alt = originalText.substring(i + 1, altEnd)
+                        val startLen = outText.length
+                        outText += alt
+                        for (k in alt.indices) mapping.add(i + 1 + k)
+                        builder.addStyle(androidx.compose.ui.text.SpanStyle(color = colorPrimary, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline), startLen, outText.length)
+                        i = urlEnd + 1
+                        continue
+                    }
+                }
+            }
+            if (originalText.startsWith("**", i)) {
+                val end = originalText.indexOf("**", i + 2)
+                if (end != -1) {
+                    val content = originalText.substring(i + 2, end)
+                    val startLen = outText.length
+                    outText += content
+                    for (k in content.indices) mapping.add(i + 2 + k)
+                    builder.addStyle(androidx.compose.ui.text.SpanStyle(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), startLen, outText.length)
+                    i = end + 2
+                    continue
+                }
+            }
+            if (originalText.startsWith("*", i)) {
+                val end = originalText.indexOf("*", i + 1)
+                if (end != -1) {
+                    val content = originalText.substring(i + 1, end)
+                    val startLen = outText.length
+                    outText += content
+                    for (k in content.indices) mapping.add(i + 1 + k)
+                    builder.addStyle(androidx.compose.ui.text.SpanStyle(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), startLen, outText.length)
+                    i = end + 1
+                    continue
+                }
+            }
+            outText += originalText[i]
+            mapping.add(i)
+            i++
+        }
+        mapping.add(originalText.length)
+
+        val finalAnnotated = androidx.compose.ui.text.buildAnnotatedString {
+            append(outText)
+            val styles = builder.toAnnotatedString().spanStyles
+            for (style in styles) {
+                addStyle(style.item, style.start, style.end)
+            }
+        }
+
+        val offsetMapping = object : androidx.compose.ui.text.input.OffsetMapping {
+            override fun originalToTransformed(offset: Int): Int {
+                var transformedOffset = 0
+                for (j in 0 until minOf(offset, originalText.length)) {
+                    if (mapping.contains(j)) {
+                        transformedOffset++
+                    }
+                }
+                return transformedOffset
+            }
+            override fun transformedToOriginal(offset: Int): Int {
+                if (offset >= mapping.size) return originalText.length
+                return mapping[offset]
+            }
+        }
+        return androidx.compose.ui.text.input.TransformedText(finalAnnotated, offsetMapping)
+    }
+}
+
+fun parseMarkdown(text: String, colorPrimary: Color, colorOnSurface: Color): androidx.compose.ui.text.AnnotatedString {
+    val builder = androidx.compose.ui.text.AnnotatedString.Builder()
+    var i = 0
+    while (i < text.length) {
+        if (text.startsWith("- [ ] ", i)) {
+            val start = builder.length
+            builder.append("☐ ")
+            builder.addStyle(androidx.compose.ui.text.SpanStyle(color = colorPrimary), start, builder.length)
+            i += 6
+            continue
+        }
+        if (text.startsWith("- [x] ", i) || text.startsWith("- [X] ", i)) {
+            val start = builder.length
+            builder.append("☑ ")
+            builder.addStyle(androidx.compose.ui.text.SpanStyle(color = colorPrimary), start, builder.length)
+            i += 6
+            continue
+        }
+        if (text.startsWith("- ", i)) {
+            val start = builder.length
+            builder.append("• ")
+            builder.addStyle(androidx.compose.ui.text.SpanStyle(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), start, builder.length)
+            i += 2
+            continue
+        }
+        if (text.startsWith("![", i)) {
+            val altEnd = text.indexOf("](", i)
+            if (altEnd != -1) {
+                val urlEnd = text.indexOf(")", altEnd)
+                if (urlEnd != -1) {
+                    val alt = text.substring(i + 2, altEnd)
+                    val start = builder.length
+                    builder.append("🖼️ " + (if (alt.isEmpty()) "Image" else alt))
+                    builder.addStyle(androidx.compose.ui.text.SpanStyle(color = colorPrimary, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), start, builder.length)
+                    i = urlEnd + 1
+                    continue
+                }
+            }
+        }
+        if (text.startsWith("[", i)) {
+            val altEnd = text.indexOf("](", i)
+            if (altEnd != -1) {
+                val urlEnd = text.indexOf(")", altEnd)
+                if (urlEnd != -1) {
+                    val alt = text.substring(i + 1, altEnd)
+                    val start = builder.length
+                    builder.append(alt)
+                    builder.addStyle(androidx.compose.ui.text.SpanStyle(color = colorPrimary, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline), start, builder.length)
+                    i = urlEnd + 1
+                    continue
+                }
+            }
+        }
+        if (text.startsWith("**", i)) {
+            val end = text.indexOf("**", i + 2)
+            if (end != -1) {
+                val content = text.substring(i + 2, end)
+                val start = builder.length
+                builder.append(content)
+                builder.addStyle(androidx.compose.ui.text.SpanStyle(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), start, builder.length)
+                i = end + 2
+                continue
+            }
+        }
+        if (text.startsWith("*", i)) {
+            val end = text.indexOf("*", i + 1)
+            if (end != -1) {
+                val content = text.substring(i + 1, end)
+                val start = builder.length
+                builder.append(content)
+                builder.addStyle(androidx.compose.ui.text.SpanStyle(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), start, builder.length)
+                i = end + 1
+                continue
+            }
+        }
+        builder.append(text[i])
+        i++
+    }
+    return builder.toAnnotatedString()
+}
+
+@Composable
+private fun BasicNoBorderTextFieldValue(
+    value: androidx.compose.ui.text.input.TextFieldValue,
+    onValueChange: (androidx.compose.ui.text.input.TextFieldValue) -> Unit,
+    placeholder: String,
+    textStyle: androidx.compose.ui.text.TextStyle,
+    minLines: Int = 1
+) {
+    val primaryColor = ColorPrimary()
+    val onSurfaceColor = ColorOnSurface()
+    val visualTransformation = remember(primaryColor, onSurfaceColor) { MarkdownVisualTransformation(primaryColor, onSurfaceColor) }
+
+    androidx.compose.foundation.text.BasicTextField(
+        value = value,
+        onValueChange = onValueChange,
+        textStyle = textStyle.copy(color = ColorOnSurface()),
+        modifier = Modifier.fillMaxWidth(),
+        minLines = minLines,
+        visualTransformation = visualTransformation,
+        decorationBox = { inner ->
+            if (value.text.isEmpty()) {
+                Text(text = placeholder, style = textStyle.copy(color = ColorOnSurfaceVar().copy(0.6f)))
+            }
+            inner()
+        }
+    )
 }
 
 // ---------------------------------------------------------------------------
@@ -1018,35 +1546,10 @@ fun CuratorSettings(
     onSignOut: () -> Unit,
     onBack: () -> Unit
 ) {
-    Box(modifier = Modifier.fillMaxSize().background(ColorPrimary())) {
+    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Column(modifier = Modifier.fillMaxSize()) {
-            // ── Top Bar ─────────────────────────────────────────────────
-            Surface(color = ColorOnSurface()) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 8.dp, vertical = 12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = { }) {
-                            Icon(Icons.Default.Menu, contentDescription = "Menu", tint = ColorPrimary())
-                        }
-                        Text(
-                            text = "Settings",
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 22.sp,
-                            color = ColorSurface(),
-                            letterSpacing = (-0.5).sp
-                        )
-                    }
-                    IconButton(onClick = { }) {
-                        Icon(Icons.Default.AccountCircle, contentDescription = "Profile", tint = ColorPrimary())
-                    }
-                }
-                Divider(color = ColorOnSurfaceVar().copy(0.1f))
-            }
+            // ── Top Bar ───────────────────────────────────────
+            CuratorTopBar(title = "Settings")
 
             // ── Scrollable Settings ──────────────────────────────────────
             Column(
@@ -1099,7 +1602,7 @@ fun CuratorSettings(
                             }
                         }
                         TextButton(onClick = { }) {
-                            Text("Edit\nProfile", color = ColorSurface(), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, textAlign = TextAlign.Center)
+                            Text("Edit\nProfile", color = ColorPrimary(), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, textAlign = TextAlign.Center)
                         }
                     }
                 }
@@ -1272,8 +1775,8 @@ fun CuratorSettings(
                     onClick = onSignOut,
                     modifier = Modifier.fillMaxWidth().height(52.dp),
                     shape = RoundedCornerShape(16.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, ColorOutline().copy(0.3f)),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = ColorWhite())
+                    border = androidx.compose.foundation.BorderStroke(1.dp, ColorError().copy(0.4f)),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = ColorError())
                 ) {
                     Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
@@ -1311,7 +1814,7 @@ private fun SettingsSectionHeader(title: String) {
         text = title,
         fontWeight = FontWeight.SemiBold,
         fontSize = 18f.scaledSp(),
-        color = ColorSurface(),
+        color = ColorOnSurface(),
         modifier = Modifier.padding(start = 4.dp, bottom = 12.dp),
         letterSpacing = (-0.3).sp
     )

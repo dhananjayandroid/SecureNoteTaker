@@ -3,6 +3,8 @@ package com.dynamic.smart
 import com.dynamic.data.local.NoteDao
 import com.dynamic.data.local.NoteEntity
 import com.dynamic.logging.AppLogger
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -40,8 +42,8 @@ class SmartManager @Inject constructor(
      * Loads all persisted notes from the encrypted Room database.
      * Callers should map [NoteEntity] to their own UI model.
      */
-    fun getAllNoteEntities(): List<NoteEntity> {
-        return try {
+    suspend fun getAllNoteEntities(): List<NoteEntity> = withContext(Dispatchers.IO) {
+        try {
             noteDao.getAllNotes()
         } catch (e: Exception) {
             AppLogger.d("Error loading notes: ${e.localizedMessage}")

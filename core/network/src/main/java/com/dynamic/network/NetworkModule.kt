@@ -45,7 +45,10 @@ object NetworkModule {
                 
                 try {
                     val noteJson = JSONObject(bodyStr)
+                    val idStr = noteJson.optString("id", "")
+                    val id = idStr.toIntOrNull() ?: 0
                     val entity = NoteEntity(
+                        id = id,
                         content = noteJson.optString("content", ""),
                         title = noteJson.optString("title", ""),
                         tag = noteJson.optString("tag", ""),

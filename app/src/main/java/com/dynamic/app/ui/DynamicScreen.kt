@@ -10,7 +10,13 @@ fun DynamicScreen(
     state: DynamicState,
     onAction: (String, Map<String, String>) -> Unit
 ) {
-    val inputValues = remember { mutableStateMapOf<String, String>() }
+    val inputValues = remember(state.jsonContent) {
+        val map = mutableStateMapOf<String, String>()
+        if (state.editPayload != null) {
+            map.putAll(state.editPayload)
+        }
+        map
+    }
 
     if (state.isLoading) {
         DynamicLoader()
