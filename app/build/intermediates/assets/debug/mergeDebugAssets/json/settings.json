@@ -1,0 +1,8 @@
+{
+  "screen_id": "settings",
+  "components": [
+    {
+      "type": "curator_settings"
+    }
+  ]
+}

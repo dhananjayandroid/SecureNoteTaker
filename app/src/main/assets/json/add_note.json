@@ -1,0 +1,12 @@
+{
+  "screen_id": "add_note",
+  "mode": "add",
+  "components": [
+    {
+      "type": "curator_add_note",
+      "mode": "add",
+      "action_save": "ACTION_SAVE_NOTE",
+      "action_back": "ACTION_BACK"
+    }
+  ]
+}

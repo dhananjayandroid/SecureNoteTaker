@@ -1,0 +1,10 @@
+{
+  "start_destination": "pin_verification",
+  "screens": {
+    "pin_verification": {
+      "transitions": {
+        "ACTION_AUTH_SUCCESS": "dashboard"
+      }
+    }
+  }
+}

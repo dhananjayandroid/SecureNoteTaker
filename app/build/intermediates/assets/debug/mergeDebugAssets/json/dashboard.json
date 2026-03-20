@@ -1,0 +1,8 @@
+{
+  "screen_id": "dashboard",
+  "components": [
+    {
+      "type": "curator_dashboard"
+    }
+  ]
+}

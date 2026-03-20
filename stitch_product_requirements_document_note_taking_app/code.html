@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Curator - Notes Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-container": "#51577f",
+              "on-tertiary-container": "#ffc7a2",
+              "primary": "#0037aa",
+              "secondary-fixed": "#dee0ff",
+              "primary-container": "#004adf",
+              "on-primary-fixed-variant": "#003ab3",
+              "outline-variant": "#c5c5d4",
+              "surface-bright": "#fcf9f8",
+              "on-surface-variant": "#454652",
+              "background": "#fcf9f8",
+              "on-background": "#1c1b1b",
+              "surface-variant": "#e5e2e1",
+              "inverse-on-surface": "#f3f0ef",
+              "primary-fixed-dim": "#b6c4ff",
+              "surface-container-high": "#ebe7e7",
+              "inverse-primary": "#b6c4ff",
+              "tertiary-container": "#8f4700",
+              "secondary": "#565c84",
+              "surface-container-lowest": "#ffffff",
+              "surface-tint": "#004ee8",
+              "primary-fixed": "#dce1ff",
+              "on-primary-fixed": "#001550",
+              "surface": "#fcf9f8",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed": "#ffdcc6",
+              "tertiary-fixed-dim": "#ffb784",
+              "surface-dim": "#dcd9d9",
+              "on-tertiary": "#ffffff",
+              "surface-container": "#f0edec",
+              "outline": "#757684",
+              "on-error": "#ffffff",
+              "secondary-fixed-dim": "#bec4f2",
+              "on-surface": "#1c1b1b",
+              "surface-container-low": "#f6f3f2",
+              "on-primary": "#ffffff",
+              "tertiary": "#6c3400",
+              "surface-container-highest": "#e5e2e1",
+              "on-error-container": "#93000a",
+              "on-secondary-fixed": "#12183d",
+              "inverse-surface": "#313030",
+              "on-primary-container": "#c6d0ff",
+              "error-container": "#ffdad6",
+              "on-tertiary-fixed": "#301400",
+              "secondary-container": "#c9cffd",
+              "on-secondary-fixed-variant": "#3e446b",
+              "on-tertiary-fixed-variant": "#713700",
+              "error": "#ba1a1a"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+            gap: 1.5rem;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body selection:bg-primary-fixed-dim selection:text-on-primary-fixed min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#fcf9f8]/80 backdrop-blur-xl">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="transition-colors duration-300 ease-in-out hover:bg-stone-200/50 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-stone-900" data-icon="menu">menu</span>
+</button>
+<h1 class="text-2xl font-headline font-bold text-stone-900 tracking-tighter">The Curator</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="transition-colors duration-300 ease-in-out hover:bg-stone-200/50 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-stone-900" data-icon="search">search</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden ml-2 ring-2 ring-white shadow-sm">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Close up portrait of a professional woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMEU74g0CYL9UInS4Y8KjALugoaJGNcx_iPd55_uAbPRE1bL5CAfgaGYIqEUQLf1_QSNmUEhjqfHy2uXBbEnfwL4P-IdqSkLx8Ol8zDFAIyTYhKoToGQ3agd0ExtQ8WCnMcSTxlegcWRppGkSRygUA5TH66SNwSvfMhGNCeCHYBBzKUZy7DaAYbH2KwTtzKrVf7V3xUbJV8KO7tLBQ4k_-DSZ0ZuMfNPmHpyCee1Ws4mG52G3jQ5qzFR4n3aNvegUIuj0B4TvG8eQ"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-7xl mx-auto">
+<!-- Welcome Section (Asymmetric Editorial Style) -->
+<section class="mb-10 mt-4">
+<div class="max-w-2xl">
+<p class="font-label text-primary font-semibold tracking-wider uppercase text-[11px] mb-2">Workspace Overview</p>
+<h2 class="font-headline text-5xl md:text-6xl font-bold tracking-tight text-on-background leading-tight">
+                    All Notes
+                </h2>
+</div>
+</section>
+<!-- Search & Filter Chips -->
+<section class="mb-12">
+<div class="flex flex-col gap-6">
+<!-- Search Bar (Glassmorphic Container Low) -->
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+</div>
+<input class="w-full bg-surface-container-low border-none rounded-2xl py-4 pl-12 pr-6 focus:ring-2 focus:ring-primary/20 placeholder:text-outline/60 text-on-surface font-body transition-all" placeholder="Search your archive..." type="text"/>
+</div>
+<!-- Filter Chips Scrollable -->
+<div class="flex items-center gap-3 overflow-x-auto hide-scrollbar pb-2">
+<button class="px-5 py-2.5 bg-primary text-on-primary rounded-full font-label text-[13px] font-semibold flex-shrink-0">Recent</button>
+<button class="px-5 py-2.5 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full font-label text-[13px] font-semibold flex-shrink-0">Favorites</button>
+<button class="px-5 py-2.5 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full font-label text-[13px] font-semibold flex-shrink-0">Work</button>
+<button class="px-5 py-2.5 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full font-label text-[13px] font-semibold flex-shrink-0">Ideas</button>
+<button class="px-5 py-2.5 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full font-label text-[13px] font-semibold flex-shrink-0">Archive</button>
+</div>
+</div>
+</section>
+<!-- Editorial Grid of Notes -->
+<div class="editorial-grid">
+<!-- Note Card 1: Featured Style -->
+<div class="col-span-1 md:col-span-2 bg-primary-container p-8 rounded-[2rem] flex flex-col justify-between min-h-[300px] shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-8 opacity-20 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-8xl" data-icon="lightbulb">lightbulb</span>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-6">
+<span class="px-3 py-1 bg-white/20 backdrop-blur-md rounded-lg text-white font-label text-[10px] font-bold uppercase tracking-widest">Featured Idea</span>
+<span class="material-symbols-outlined text-white/60 cursor-pointer hover:text-white transition-colors" data-icon="more_horiz">more_horiz</span>
+</div>
+<h3 class="font-headline text-3xl font-bold text-white mb-4 leading-snug">Project Brainstorm: The AI Curator Engine</h3>
+<p class="text-on-primary-container font-body text-lg leading-relaxed max-w-xl">Initial thoughts on shifting the interface from a grid to an editorial flow that adapts to user context...</p>
+</div>
+<div class="relative z-10 flex justify-between items-center mt-8">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-primary-container bg-surface-container"></div>
+<div class="w-8 h-8 rounded-full border-2 border-primary-container bg-surface-container-high"></div>
+</div>
+<span class="font-label text-white/70 text-xs font-semibold">2m ago</span>
+</div>
+</div>
+<!-- Note Card 2: Minimal -->
+<div class="bg-surface-container-lowest p-6 rounded-[2rem] border border-outline-variant/15 flex flex-col hover:shadow-lg hover:shadow-primary/5 transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="shopping_basket">shopping_basket</span>
+</div>
+<span class="material-symbols-outlined text-outline/40" data-icon="star">star</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-on-background mb-2">Grocery List</h3>
+<p class="text-on-surface-variant font-body text-sm line-clamp-3 mb-6">Organic almond milk, Sourdough bread, Avocados (x3), Greek yogurt, Sea salt...</p>
+<div class="mt-auto flex justify-between items-center border-t border-outline-variant/10 pt-4">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-md font-label text-[10px] font-bold">Personal</span>
+<span class="font-label text-outline text-[11px] font-medium">15m ago</span>
+</div>
+</div>
+<!-- Note Card 3: Image Snippet -->
+<div class="bg-surface-container-lowest p-6 rounded-[2rem] border border-outline-variant/15 flex flex-col hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 overflow-hidden">
+<div class="h-32 -mx-6 -mt-6 mb-4 overflow-hidden">
+<img alt="Meeting space" class="w-full h-full object-cover" data-alt="Modern bright minimal office interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVtojV2FFmqehF86nkXrQRsgs0AEmMhQGi3y4OgM6E7wEfxQ2ekpP4_-kpZrf0WFNCurhDUCXTY2pU94bkcECTfvAwPqJFeUU9CTT2m4qXeu25REzRcqH5_ddlD5UFCrE9O-cQlAXDPgNDU3F7m9K5lB993xswup8a_raK-Q4FU37GKvaN7mUTgQJ8_st9Kze0IzunP0rNeFazytQf6HYcwwtF8uoJsF_ZHqLRtYjpUAezqEW8JF4hwdC1-I-fI1RdwItjHYFNixc"/>
+</div>
+<h3 class="font-headline text-xl font-bold text-on-background mb-2">Meeting Notes: Design Sync</h3>
+<p class="text-on-surface-variant font-body text-sm line-clamp-2 mb-6">Reviewing the typography scale for the new editor interface and finalising the glassmorphism parameters...</p>
+<div class="mt-auto flex justify-between items-center">
+<div class="flex gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label text-outline text-[11px] font-semibold">1h ago</span>
+</div>
+<span class="material-symbols-outlined text-outline/40 text-[18px]" data-icon="attach_file">attach_file</span>
+</div>
+</div>
+<!-- Note Card 4: Quote/Focus -->
+<div class="bg-surface-container-low p-8 rounded-[2rem] flex flex-col items-center text-center justify-center border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary/30 text-5xl mb-4" data-icon="format_quote">format_quote</span>
+<p class="font-headline text-lg italic text-on-surface-variant mb-6 font-semibold leading-relaxed">"Complexity is the enemy of execution."</p>
+<div class="w-full h-[1px] bg-outline-variant/20 mb-4"></div>
+<span class="font-label text-outline text-[10px] uppercase tracking-tighter">Daily Inspiration</span>
+</div>
+<!-- Note Card 5: To-Do Style -->
+<div class="bg-surface-container-lowest p-6 rounded-[2rem] border border-outline-variant/15 flex flex-col hover:shadow-lg hover:shadow-primary/5 transition-all duration-300">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline text-xl font-bold text-on-background">Q4 Strategy Prep</h3>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+</div>
+<ul class="space-y-3 mb-6">
+<li class="flex items-center gap-3">
+<div class="w-5 h-5 rounded border-2 border-primary/30"></div>
+<span class="text-sm font-body text-on-surface-variant">Analyze user feedback</span>
+</li>
+<li class="flex items-center gap-3">
+<div class="w-5 h-5 rounded border-2 border-primary/30"></div>
+<span class="text-sm font-body text-on-surface-variant">Draft resource roadmap</span>
+</li>
+<li class="flex items-center gap-3 opacity-40">
+<div class="w-5 h-5 rounded bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[14px]" data-icon="check">check</span>
+</div>
+<span class="text-sm font-body text-on-surface-variant line-through">Schedule sync call</span>
+</li>
+</ul>
+<div class="mt-auto flex justify-between items-center border-t border-outline-variant/10 pt-4">
+<span class="px-3 py-1 bg-secondary-container/50 text-on-secondary-container rounded-md font-label text-[10px] font-bold">WORK</span>
+<span class="font-label text-outline text-[11px] font-medium">4h ago</span>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB: Floating Action Button -->
+<button class="fixed bottom-32 right-6 w-16 h-16 rounded-full bg-gradient-to-br from-primary to-primary-container shadow-2xl shadow-primary/30 flex items-center justify-center text-white z-40 transition-transform active:scale-90 duration-200">
+<span class="material-symbols-outlined text-[32px]" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 rounded-t-[2.5rem] bg-[#fcf9f8]/80 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.04)] px-4 pb-8 pt-4">
+<div class="max-w-md mx-auto flex justify-around items-center">
+<!-- Active Tab: Notes -->
+<button class="flex flex-col items-center justify-center text-primary scale-110 transition-transform">
+<span class="material-symbols-outlined mb-1" data-icon="description" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-label font-semibold text-[10px] uppercase tracking-wider">Notes</span>
+</button>
+<button class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-600 hover:text-indigo-600 transition-colors">
+<span class="material-symbols-outlined mb-1" data-icon="folder_open">folder_open</span>
+<span class="font-label font-semibold text-[10px] uppercase tracking-wider">Folders</span>
+</button>
+<button class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-600 hover:text-indigo-600 transition-colors">
+<span class="material-symbols-outlined mb-1" data-icon="star_outline">star_outline</span>
+<span class="font-label font-semibold text-[10px] uppercase tracking-wider">Saved</span>
+</button>
+<button class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-600 hover:text-indigo-600 transition-colors">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="font-label font-semibold text-[10px] uppercase tracking-wider">Settings</span>
+</button>
+</div>
+</nav>
+</body></html>

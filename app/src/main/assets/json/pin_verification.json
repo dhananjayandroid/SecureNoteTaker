@@ -1,0 +1,18 @@
+{
+  "title": "Curator",
+  "subtitle": "DIGITAL VAULT",
+  "components": [
+    {
+      "type": "text",
+      "value": "Unlock to Access",
+      "style": "h2"
+    },
+    {
+      "type": "pin_pad",
+      "id": "pin_input",
+      "action_verify": "ACTION_VERIFY_PIN",
+      "action_biometric": "ACTION_BIOMETRIC_AUTH",
+      "action_forgot": "ACTION_FORGOT_PIN"
+    }
+  ]
+}

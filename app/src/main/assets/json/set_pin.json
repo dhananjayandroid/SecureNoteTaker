@@ -1,0 +1,17 @@
+{
+  "title": "Curator",
+  "subtitle": "DIGITAL VAULT",
+  "components": [
+    {
+      "type": "text",
+      "value": "Set a secure PIN",
+      "style": "h2"
+    },
+    {
+      "type": "pin_pad",
+      "id": "pin_input",
+      "action_verify": "ACTION_SET_PIN",
+      "action_biometric": "ACTION_BIOMETRIC_AUTH"
+    }
+  ]
+}

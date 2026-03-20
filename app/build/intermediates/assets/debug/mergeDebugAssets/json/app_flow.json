@@ -1,0 +1,22 @@
+{
+  "start_destination": "login",
+  "screens": {
+    "login": {
+      "transitions": {
+        "ACTION_LOGIN_SUCCESS": "dashboard"
+      }
+    },
+    "dashboard": {
+      "transitions": {
+        "ACTION_ADD_NOTE_CLICK": "add_note",
+        "ACTION_LOGOUT": "login"
+      }
+    },
+    "add_note": {
+      "transitions": {
+        "ACTION_SAVE_SUCCESS": "dashboard",
+        "ACTION_CANCEL": "dashboard"
+      }
+    }
+  }
+}

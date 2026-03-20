@@ -1,0 +1,29 @@
+{
+  "start_destination": "dashboard",
+  "screens": {
+    "dashboard": {
+      "transitions": {
+        "ACTION_ADD_NOTE": "add_note",
+        "ACTION_EDIT_NOTE": "edit_note",
+        "ACTION_SETTINGS": "settings"
+      }
+    },
+    "add_note": {
+      "transitions": {
+        "ACTION_SAVE_SUCCESS": "dashboard",
+        "ACTION_BACK": "dashboard"
+      }
+    },
+    "edit_note": {
+      "transitions": {
+        "ACTION_UPDATE_SUCCESS": "dashboard",
+        "ACTION_BACK": "dashboard"
+      }
+    },
+    "settings": {
+      "transitions": {
+        "ACTION_BACK": "dashboard"
+      }
+    }
+  }
+}

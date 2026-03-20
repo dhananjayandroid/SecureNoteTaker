@@ -1,0 +1,12 @@
+{
+  "screen_id": "edit_note",
+  "mode": "edit",
+  "components": [
+    {
+      "type": "curator_add_note",
+      "mode": "edit",
+      "action_save": "ACTION_UPDATE_NOTE",
+      "action_back": "ACTION_BACK"
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - Curator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed": "#dce1ff",
+                        "on-secondary-container": "#51577f",
+                        "primary-container": "#004adf",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#dcd9d9",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-surface-variant": "#454652",
+                        "on-secondary-fixed": "#12183d",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e5e2e1",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-bright": "#fcf9f8",
+                        "outline": "#757684",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#ebe7e7",
+                        "surface": "#fcf9f8",
+                        "secondary": "#565c84",
+                        "on-secondary-fixed-variant": "#3e446b",
+                        "background": "#fcf9f8",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-tertiary-fixed": "#301400",
+                        "on-primary-fixed-variant": "#003ab3",
+                        "secondary-fixed": "#dee0ff",
+                        "on-tertiary-container": "#ffc7a2",
+                        "inverse-surface": "#313030",
+                        "on-primary-fixed": "#001550",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "secondary-container": "#c9cffd",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c5c5d4",
+                        "inverse-on-surface": "#f3f0ef",
+                        "secondary-fixed-dim": "#bec4f2",
+                        "on-surface": "#1c1b1b",
+                        "tertiary": "#6c3400",
+                        "surface-tint": "#004ee8",
+                        "tertiary-container": "#8f4700",
+                        "primary": "#0037aa",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "error": "#ba1a1a",
+                        "on-background": "#1c1b1b",
+                        "surface-container-low": "#f6f3f2",
+                        "on-error": "#ffffff",
+                        "surface-container": "#f0edec",
+                        "on-primary-container": "#c6d0ff",
+                        "inverse-primary": "#b6c4ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-[#fcf9f8] dark:bg-[#313030]">
+<div class="flex items-center justify-between px-6 py-4 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="text-[#0037aa] dark:text-[#004adf] hover:bg-[#f6f3f2] dark:hover:bg-[#dcd9d9]/10 rounded-full transition-colors p-2 scale-95 active:duration-150">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-['Manrope'] font-bold tracking-tight text-2xl text-[#313030] dark:text-[#fcf9f8]">Settings</h1>
+</div>
+<button class="text-[#0037aa] dark:text-[#004adf] hover:bg-[#f6f3f2] dark:hover:bg-[#dcd9d9]/10 rounded-full transition-colors p-2 scale-95 active:duration-150">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+<div class="bg-[#f6f3f2] dark:bg-[#1a1a1a] h-px w-full opacity-10"></div>
+</header>
+<main class="max-w-screen-md mx-auto px-6 pt-8 pb-32 space-y-12">
+<!-- Account Section -->
+<section class="space-y-6">
+<h2 class="font-headline font-semibold text-xl tracking-tight text-on-surface px-1">Account</h2>
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-[0_4px_32px_rgba(49,48,48,0.02)] border border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-5">
+<div class="relative">
+<img alt="User Profile" class="w-16 h-16 rounded-full object-cover ring-2 ring-primary/10" data-alt="Close up portrait of a professional man smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeMYjCK1JzKhpu6KmvuiotiA1L4hiZIRCvX1jldKcvwXap0l5KVdSZqOe4fJFjNDngI8TvUpowDGm5yeEmBbv5Ue0WZhkpIcnbVlhdHMMkjgQrDHkbGxB0SCF-ZogO_WPIHfNhL72QEU7x5l-kU7_2UVUgWrZnooi06kcPTcKfi2UPB8VrRl3fe6_x643FztfjFCnq9aWvNJ95h7p95_g66uCZArjhbPMrCA9SZJXkDK-7ZioaryN_pMclASddAjFVy0SXVRc3vsQ"/>
+<div class="absolute -bottom-1 -right-1 bg-primary text-on-primary text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">PRO</div>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface">Julian Voss</h3>
+<p class="text-on-surface-variant text-sm">julian.voss@curator.io</p>
+</div>
+</div>
+<button class="text-primary font-headline font-semibold text-sm hover:bg-surface-container-highest/20 px-4 py-2 rounded-full transition-all">
+                    Edit Profile
+                </button>
+</div>
+</section>
+<!-- Appearance Section -->
+<section class="space-y-6">
+<h2 class="font-headline font-semibold text-xl tracking-tight text-on-surface px-1">Appearance</h2>
+<div class="bg-surface-container-low rounded-2xl p-2 space-y-1">
+<div class="p-4 grid grid-cols-3 gap-3">
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl bg-surface-container-lowest border-2 border-primary shadow-sm">
+<div class="w-full h-16 bg-[#fcf9f8] rounded-md border border-outline-variant/30 flex items-center justify-center">
+<div class="w-8 h-1 bg-primary-container/20 rounded-full"></div>
+</div>
+<span class="font-headline font-semibold text-xs tracking-wide">LIGHT</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl hover:bg-surface-container-high transition-colors">
+<div class="w-full h-16 bg-[#313030] rounded-md border border-outline-variant/30 flex flex-col items-center justify-center gap-1">
+<div class="w-8 h-1 bg-white/20 rounded-full"></div>
+</div>
+<span class="font-headline font-semibold text-xs tracking-wide text-on-surface-variant">DARK</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl hover:bg-surface-container-high transition-colors">
+<div class="w-full h-16 bg-gradient-to-br from-[#fcf9f8] to-[#313030] rounded-md border border-outline-variant/30"></div>
+<span class="font-headline font-semibold text-xs tracking-wide text-on-surface-variant">SYSTEM</span>
+</button>
+</div>
+<div class="px-6 py-6 border-t border-outline-variant/10">
+<div class="flex justify-between items-center mb-4">
+<label class="font-headline font-semibold text-sm">Font size</label>
+<span class="font-label text-primary font-bold">16px</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-primary" max="24" min="12" type="range" value="16"/>
+<div class="flex justify-between mt-2 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">
+<span>Small</span>
+<span>Large</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Editor Preferences -->
+<section class="space-y-6">
+<h2 class="font-headline font-semibold text-xl tracking-tight text-on-surface px-1">Editor Preferences</h2>
+<div class="bg-surface-container-lowest rounded-2xl shadow-[0_4px_32px_rgba(49,48,48,0.02)] overflow-hidden">
+<div class="flex items-center justify-between p-6 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="article">article</span>
+</div>
+<div>
+<p class="font-headline font-semibold text-on-surface">Default note type</p>
+<p class="text-xs text-on-surface-variant">Markdown Editor</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-6 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+</div>
+<div>
+<p class="font-headline font-semibold text-on-surface">Auto-save</p>
+<p class="text-xs text-on-surface-variant">Save changes every 30 seconds</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-6 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</div>
+<div>
+<p class="font-headline font-semibold text-on-surface">Language</p>
+<p class="text-xs text-on-surface-variant">English (United Kingdom)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Security Section -->
+<section class="space-y-6">
+<h2 class="font-headline font-semibold text-xl tracking-tight text-on-surface px-1">Security</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-lg transition-all group cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="lock_reset">lock_reset</span>
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity" data-icon="north_east">north_east</span>
+</div>
+<p class="font-headline font-bold text-on-surface">Change PIN</p>
+<p class="text-xs text-on-surface-variant mt-1">Update your 6-digit access code</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="fingerprint">fingerprint</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<p class="font-headline font-bold text-on-surface">Biometric Unlock</p>
+<p class="text-xs text-on-surface-variant mt-1">Use FaceID or Fingerprint</p>
+</div>
+<div class="md:col-span-2 bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="timer">timer</span>
+<div>
+<p class="font-headline font-bold text-on-surface">Auto-lock timeout</p>
+<p class="text-xs text-on-surface-variant">After 5 minutes of inactivity</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</section>
+<!-- Danger Zone -->
+<section class="pt-4">
+<button class="w-full py-4 px-6 rounded-2xl border border-error/20 text-error font-headline font-bold text-sm hover:bg-error/5 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Sign Out
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 bg-white/80 dark:bg-[#313030]/80 backdrop-blur-xl border-t border-[#c5c5d4]/15 shadow-[0_-4px_32px_rgba(49,48,48,0.04)] rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-[#dcd9d9] dark:text-[#c5c5d4] px-5 py-2 hover:text-[#0037aa] dark:hover:text-[#004adf] transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="description">description</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">Notes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#dcd9d9] dark:text-[#c5c5d4] px-5 py-2 hover:text-[#0037aa] dark:hover:text-[#004adf] transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="search">search</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#dcd9d9] dark:text-[#c5c5d4] px-5 py-2 hover:text-[#0037aa] dark:hover:text-[#004adf] transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="inventory_2">inventory_2</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">Archive</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#0037aa] dark:text-[#004adf] bg-[#0037aa]/5 rounded-2xl px-5 py-2 scale-110 active:duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">Settings</span>
+</a>
+</nav>
+</body></html>
